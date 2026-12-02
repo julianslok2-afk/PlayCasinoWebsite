@@ -1,5 +1,5 @@
 (() => {
-  const STARTING_BALANCE = 2500;
+  const STARTING_BALANCE = 10000;
   const STORAGE_KEY = 'diamondRoyaleBalanceV2';
   const LEGACY_STORAGE_KEY = 'diamondRoyaleBalance';
   const symbols = [
@@ -36,7 +36,14 @@
       return Number.isFinite(stored) && stored >= 0 ? stored : STARTING_BALANCE;
     } catch { return STARTING_BALANCE; }
   }
-  function updateBalance() {
+  document.getElementById('add-balance').addEventListener('click', () => {
+    balance += 1000;
+    updateBalance();
+
+    window.dispatchEvent(new CustomEvent('diamondRoyaleBalanceUpdated', {
+        detail: { balance: balance }
+    }));
+});
     balanceLabel.textContent = format(balance);
     try { localStorage.setItem(STORAGE_KEY, String(balance)); } catch { /* Storage may be disabled. */ }
     updateButtons();
